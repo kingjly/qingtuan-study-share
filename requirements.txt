@@ -1,0 +1,8 @@
+fastapi==0.135.1
+uvicorn==0.41.0
+pydantic==2.11.10
+qrcode==8.2
+Pillow==12.2.0
+cryptography==50.0.2
+pywin32==311; sys_platform == "win32"
+

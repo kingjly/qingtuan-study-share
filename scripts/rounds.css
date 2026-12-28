@@ -1,0 +1,54 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#182e2a;font:17px/1.53 "Microsoft YaHei","Noto Sans SC",sans-serif;print-color-adjust:exact}
+.sheet{width:210mm;height:296mm;padding:13mm 15mm 10mm;display:flex;flex-direction:column;break-after:page}
+.sheet:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;gap:16px}
+header{padding-bottom:14px;border-bottom:3px solid #25745b}
+header span,footer span+span{margin-left:auto}
+h1,small,p{margin:0}
+h1{font-size:26px}
+small,header span,footer,.oral,.tip{font-size:14px;color:#385e53}
+.tip{padding:9px 0}
+main{display:grid;flex:1;grid-template-rows:repeat(4,1fr);min-height:0}
+.keys main{grid-template-rows:repeat(6,1fr)}
+section{position:relative;border-top:1px solid #aec7be;padding:17px 0 10px 39px;min-height:0}
+.index{position:absolute;left:0;top:17px;background:#def2e7;text-align:center;width:29px;line-height:29px;font-size:16px;font-weight:700;border-radius:50%;color:#105d49}
+.item-line{margin-top:9px;font-size:16px}
+.item-line b{font-weight:500}
+.item-line span{display:inline-block}
+p{margin-top:6px}
+.oral{margin-top:18px}
+.keys section{font-size:16px}
+.keys strong{color:#135d4d}
+footer{padding:12px 0 0;border-top:2px solid #25745b;font-size:13px}
+.sequence{display:flex;align-items:center;gap:16px;margin-top:12px}
+.sequence div{text-align:center;font-weight:bold;font-size:14px}
+.sequence span{margin-left:auto;white-space:pre;font:bold 19px Arial}
+.picture{display:block;height:80px;width:80px}
+.illustrated{padding-right:228px}
+.illustrated aside{position:absolute;top:18px;right:0;width:210px}
+.keys .illustrated{padding-right:0}
+.abacus{width:100%}
+.direction-chart{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:5px;position:relative;margin-top:24px;font-size:15px;text-align:center}
+.dir{padding:7px 0;border:1px solid #78a699;border-radius:6px}
+.north{position:absolute;right:8px;top:-23px}
+.dir0{grid-area:1/2}.dir1{grid-area:2/3}.dir2{grid-area:3/2}.dir3{grid-area:2/1}.middle{grid-area:2/2;background:#d6ede4}
+.counter{margin-top:20px}.dot-row{display:flex;gap:10px;justify-content:center;margin:9px auto}
+.dot-row i{width:20px;height:20px;background:#329573;border-radius:50%;border:1px solid #1b7554}
+.extension main{grid-template-rows:30% 28% 42%}
+.spell{display:flex;justify-content:space-between;margin-top:28px}
+.spell>div{font:20px/1.6 Arial;text-align:center}
+.spell i{display:inline-block;border:1px solid #629487;width:47px;height:47px;position:relative}
+.spell i:before,.spell i:after{content:'';position:absolute;top:50%;left:0;width:100%;border-top:1px dashed #afd0c5}
+.spell i:after{top:0;left:50%;width:auto;height:100%;border-left:1px dashed #afd0c5}
+.writing{height:45px;border-bottom:1px solid #6f8f82}
+.columns,.drawing{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:10px}
+.columns div,.drawing div{height:155px;border:1px solid #94b9ad;border-radius:7px;text-align:center;color:#396a5c;padding:7px}
+.columns div{border-style:dashed}
+.lastkeys section{padding-top:9px;font-size:15px}
+.lastkeys .index{top:9px}
+.lastkeys section p{margin-top:3px}
+.extra-answer{padding:11px 14px;margin-bottom:12px;background:#f1f7f2;font-size:15px}
+.extra-answer p{margin-top:4px}
+.drawing div{height:135px}

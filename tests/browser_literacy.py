@@ -1,0 +1,120 @@
+"""Real device sizes, no shared credentials, and no writes to the installed application."""
+from browser_flow import *
+from browser_family import unlock
+
+def run(kind,screens):
+    with tempfile.TemporaryDirectory(prefix='字词试用 ') as tmp, sync_playwright() as pw, serve(tmp) as (url,s):
+        engine=getattr(pw,kind)
+        browser=engine.launch(executable_path=engine.executable_path)
+        err=[]
+        def page(w,h):
+            p=browser.new_page(viewport=dict(width=w,height=h),locale='zh-CN',has_touch=True,is_mobile=kind!='firefox' and w<600)
+            p.set_default_timeout(6500)
+            p.on('pageerror',lambda e:err.append(str(e)))
+            return p
+        try:
+            pc=page(1220,870)
+            p=page(360,800)
+            pc.goto(url+'#review/ca/ca08')
+            expect_text(pc,'共 70 题')
+            click(pc,'挑战')
+            click(pc,'10 题')
+            expect_text(pc,'0 / 24 题')
+            picture(pc,screens,'挑战复习')
+            click(pc,'开始复习')
+            pc.locator('.question').wait_for()
+            with s.store.connect() as c:
+                plan=s.home(c)['resume']
+                assert len(plan['items'])==10 and all(s.items[k]['challenge'] for k in plan['items'])
+            for i,item in enumerate(plan['items'][:4]):
+                q=s.items[item]
+                expect(pc.locator('.question h1')).to_have_text(q['prompt'])
+                assert_width(pc)
+                picture(pc,screens,'语文-'+q['skill'])
+                if q['kind']=='parts':solve_parts(pc,q)
+                elif q['kind']=='order':
+                    for v in q['answer'].split(' → '):pc.locator('.sorting').get_by_role('button',name=v,exact=True).click()
+                else:pc.locator('.option').filter(has_text=q['answer']).first.click()
+                click(pc,'确定')
+                pc.locator('.positive').wait_for()
+                click(pc,'下一项')
+            click(pc,'退出')
+            expect_text(pc,'还剩 6 题')
+            print('挑战题排序、阅读和续做通过',flush=True)
+            p.goto(url+'#review/ca/ca08')
+            click(p,'认字、写字和听写',True)
+            expect_text(p,'我的字词表')
+            picture(p,screens,'字词表-手机')
+            assert_width(p)
+            expect(p.locator('.word-tabs button')).to_have_text(['会认字 55','多音字 1','会写字 25','词语听写 28','老师听写单 0'])
+            p.locator('.word-filters select').last.select_option('ca0801')
+            expect(p.locator('.word-item')).to_have_count(15)
+            expect(p.locator('.word-item').filter(has_text='极')).to_contain_text('也要写')
+            click(p,'赞',True)
+            expect(p.locator('.word-drill')).not_to_contain_text('zàn')
+            click(p,'读完看拼音',True)
+            expect_text(p,'zàn')
+            click(p,'我会了',True)
+            click(p,'换一组',True)
+            p.locator('.word-tabs button').nth(2).tap()
+            expect(p.locator('.word-item')).to_have_count(9)
+            assert '赞' not in p.locator('.word-index').inner_text()
+            click(p,'椅',True)
+            expect_text(p,'□子')
+            expect(p.locator('.word-drill')).not_to_contain_text('椅')
+            sound(p)
+            picture(p,screens,'写前遮字')
+            click(p,'写好后核对',True)
+            expect_text(p,'椅')
+            p.locator('.word-answer summary').tap()
+            assert_width(p)
+            click(p,'再练一次',True)
+            click(p,'换一组',True)
+            p.locator('.word-tabs button').nth(3).tap()
+            click(p,'椅子',True)
+            expect(p.locator('.word-drill')).not_to_contain_text('椅子')
+            sound(p)
+            click(p,'写好后核对',True)
+            expect_text(p,'椅子')
+            click(p,'我会了',True)
+            print('认读、遮字、组词和听写通过',flush=True)
+            unlock(pc,url,first=True)
+            click(pc,'安排任务')
+            pc.locator('.teacher summary').click()
+            expect_text(pc,'再练 1')
+            pc.locator('.teacher textarea').fill('椅子、窗外的月亮，椅子')
+            click(pc,'保存听写单')
+            expect_text(pc,'已保存 2 项')
+            picture(pc,screens,'老师听写单')
+            p.goto(url+'#words/ca/teacher')
+            expect_text(p,'练 2 项')
+            click(p,'练 2 项',True)
+            p.locator('.audio-btn').first.wait_for()
+            click(p,'写好后核对',True)
+            click(p,'我会了',True)
+            expect_text(p,'请家长报读听写单中的第 2 个词')
+            expect(p.locator('.word-drill')).not_to_contain_text('窗外')
+            click(p,'写好后核对',True)
+            expect_text(p,'窗外的月亮')
+            click(p,'再练一次',True)
+            pc.locator('.teacher .line').click()
+            expect_text(pc,'窗外的月亮')
+            with s.store.connect() as c:
+                from school.words import state
+                marks=state(s,c,'ca')['marks']
+                assert marks=={'ca0801/read/赞':1,'ca0801/write/椅':2,'ca0801/words/椅子':1,'teacher/椅子':1,'teacher/窗外的月亮':2}
+                assert s.home(c)['stats']['done']==4
+            p.set_viewport_size(dict(width=320,height=720))
+            p.goto(url+'#words/cb/cb08')
+            p.locator('.word-index').wait_for()
+            assert_width(p)
+            assert not err,err
+            print(kind,'家长录入、跨设备查看、清单去重和纸笔自查通过')
+        finally:browser.close()
+if __name__=='__main__':
+    a=argparse.ArgumentParser()
+    a.add_argument('--engine',default='chromium')
+    a.add_argument('--screens',type=Path)
+    options=a.parse_args()
+    run(options.engine,options.screens)
+

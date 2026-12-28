@@ -1,0 +1,68 @@
+.practice-coach {
+  overflow-wrap:anywhere;
+  text-align:left;
+  min-width:0;
+  font-size:17px;
+  line-height:1.6;
+  color:var(--ink);
+}
+.coach-write {
+  background:#f6faf4;
+  border:1px solid #d3e5d6;
+  padding:16px 19px;
+  border-radius:19px;
+  margin:16px 0;
+}
+.coach-input {display:block}
+.coach-input>span,.coach-note strong,.coach-controls,.coach-off,.coach-wait {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.coach-input>span {flex-wrap:wrap;font-size:18px}
+.practice-coach small {
+  font-weight:500;
+  font-size:14px;
+  color:#48695e;
+  letter-spacing:normal;
+}
+.coach-input textarea {
+  font-size:19px;
+  margin:9px 0;
+  line-height:1.6;
+  min-height:90px;
+  resize:vertical;
+}
+.coach-controls {flex-wrap:wrap;gap:6px 14px}
+.coach-controls .line,.coach-controls .soft {padding:9px 14px}
+.coach-original {white-space:pre-wrap;font-size:17px;color:#35594f}
+.coach-note {
+  margin:8px 0 3px;
+  color:#70401d;
+  border-radius:14px;
+  background:#fff3d8;
+  padding:13px 16px;
+}
+.coach-note strong {font-size:18px;line-height:1.5}
+.coach-note p {white-space:pre-line;font-size:18px;line-height:1.65;margin-top:5px}
+.coach-ok,.coach-explain .coach-note {background:#e1f3e7;color:#194e40}
+.coach-explain {margin:-5px 0 12px}
+.coach-explain .coach-controls .soft {background:#f0f6ed;color:#10604d}
+.coach-explain .coach-controls:empty {display:none}
+.coach-wait,.coach-off {font-size:16px;line-height:1.65;margin:6px 0}
+.coach-wait {color:#1a6153}
+.coach-off {color:#76481c}
+.coach-history {margin-top:5px}
+.coach-history>div {padding:10px 0;border-top:1px solid var(--hair)}
+.coach-history summary,.review-coach summary {font-size:16px;padding:10px 0}
+.review-coach .practice-coach {margin:0}
+.review-coach .coach-note p {margin-bottom:0}
+@media(max-width:520px) {
+ .coach-write {padding:12px}
+ .coach-input>span {gap:5px;font-size:17px}
+ .coach-input>span small {margin-left:auto}
+ .coach-controls small {font-size:14px;flex:1 1 128px;line-height:1.45}
+ .coach-input textarea {font-size:18px}
+ .coach-note {padding:12px}
+ .coach-note p,.coach-note strong {font-size:17px}
+}

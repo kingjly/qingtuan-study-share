@@ -1,0 +1,50 @@
+# 支持同一句示范多个词。多义项在冒号后标明词义。
+short:个子矮的|My cousin is short. My aunt is tall.|我的表亲个子矮，阿姨个子高。
+He's tall.|Look at my uncle. He's tall.|看我的叔叔。他个子高。
+She's tall.;Mrs Green|Look at Mrs Green. She's tall.|看格林太太。她个子高。
+mum;my mum;nurse|My dad is a cook. My mum is a nurse.|我爸爸是厨师。我妈妈是护士。
+hamster;brown|I have a brown hamster.|我有一只棕色的仓鼠。
+white;blouse|The blouse is white.|这件女式衬衫是白色的。
+too|I like apples too.|我也喜欢苹果。
+it has|It has a long neck.|它有长长的脖子。
+Oh no!|Oh no! My hat!|哎呀，不好！我的帽子！
+potato|I see a potato.|我看见一个土豆。
+autumn;cool|It's autumn. It's cool.|秋天到了。天气凉爽。
+what|What are these?|这些是什么？
+so;yummy|It's so yummy!|真好吃！
+cupcake;snack|A cupcake is a snack.|纸杯蛋糕是一种点心。
+yogurt;How about you?|I like yogurt. How about you?|我喜欢酸奶。你呢？
+draw|We read at school. We draw at school.|我们在学校读书。我们在学校画画。
+our;have fun|We have fun at our school.|我们在学校里玩得很开心。
+every day;play games|We play games every day.|我们每天都玩游戏。
+go to school|We go to school.|我们去上学。
+table|Clean the table, please.|请把桌子擦干净。
+clean up|Let's clean up!|我们一起打扫吧！
+Thank you.|Clean the chair, please. Thank you.|请把椅子擦干净。谢谢你。
+farmer;worker|My uncle is a worker. My aunt is a farmer.|我叔叔是工人，我阿姨是农民。
+job|What's your job?|你的职业是什么？
+under;kitten|The kitten is under the table.|小猫在桌子下面。
+behind|Kitty is behind the door.|小猫在门后面。
+where|Where is my cat?|我的猫在哪里？
+Where's Kitty?|Where's Kitty? On the sofa.|小猫在哪里？在沙发上。
+isn't|It isn't a cat.|它不是猫。
+soup;meat|Some soup and meat for you.|给你一些汤和肉。
+noodles;dinner|I have noodles for dinner.|我晚餐吃面条。
+ready|Dinner is ready!|晚饭准备好了！
+How nice!|A gift for me? How nice!|给我的礼物吗？真不错！
+English;Music|We have English and Music today.|我们今天有英语课和音乐课。
+Art;we all|We all like Art.|我们大家都喜欢美术课。
+easy|Maths is easy.|数学很简单。
+face|This is my face.|这是我的脸。
+big eyes|I have big eyes and a small mouth.|我有大眼睛和一张小嘴。
+eyes:一双眼睛|My friend has two big eyes.|我的朋友有一双大眼睛。
+short hair|She has short hair.|她有一头短发。
+ride a bike;Of course.|Can you ride a bike? Of course.|你会骑自行车吗？当然会。
+I can't.|Can you swim? No, I can't.|你会游泳吗？不，我不会。
+T-shirt;How about this?|How about this? A blue T-shirt.|这个怎么样？一件蓝色的 T 恤衫。
+go shopping;Hooray!|Let's go shopping! Hooray!|我们去购物吧！好哇！
+watermelon;eat;in summer|I eat watermelon in summer.|我在夏天吃西瓜。
+ice cream|I eat ice cream.|我吃冰激凌。
+orange juice;drink|I drink orange juice.|我喝橙汁。
+hot|It's hot.|天气很热。
+shout;Don't shout.;Sorry.|Don't shout. Sorry.|不要大喊。对不起。

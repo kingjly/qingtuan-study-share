@@ -1,0 +1,15 @@
+.voice-network{margin:20px 0 10px;padding:18px;border-radius:18px;background:#f4f8ef;border:1px solid #d5e4d2}
+.voice-network h3{display:flex;gap:8px;align-items:center;color:#195945;margin:0}
+.voice-network .voice-port{display:flex;gap:12px;align-items:center;margin:14px 0}
+.voice-network .voice-port input{width:8em;margin:0}
+.voice-network label.check{gap:10px;align-items:flex-start}
+.voice-network label.check input{flex-shrink:0;margin-top:3px}
+.voice-network button.primary{margin-top:15px}
+.voice-network .voice-trust{background:white;padding:16px;border-radius:15px;margin:14px 0 20px}
+.settings .voice-network code{display:block;font-size:14px;line-height:1.65;color:#315a49;letter-spacing:.05em;word-break:normal}
+.voice-network .pair-area{margin:18px 0}
+@media(max-width:735px){
+ .voice-network{padding:12px}
+ .voice-network .voice-trust{padding:12px}
+ .settings .voice-network .copy-row input[readonly]{min-width:100%}
+}

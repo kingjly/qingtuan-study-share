@@ -1,0 +1,37 @@
+.tutor-brief{border:1px solid #d8e5d9;border-radius:18px;background:#fff;margin:16px 0;padding:4px 18px}
+.tutor-brief a,.tutor-brief summary,.tutor-brief strong,.tb-links,.tb-links>div,.tb-stats,.tb-follow{display:flex;align-items:center;gap:7px}
+.tutor-brief a{color:var(--green);font-weight:600;min-height:42px;font-size:15px}
+.tutor-brief a:hover{text-decoration:underline}
+.tutor-brief svg{flex-shrink:0}
+.tb-links,.tb-links>div{flex-wrap:wrap}
+.tb-links,.tutor-brief summary,.tb-row,.tb-follow{justify-content:space-between}
+.tb-links>div{gap:18px}
+.tb-links>a:first-child,.tb-links>strong{font-size:17px;color:var(--deep)}
+.family .tutor-brief details{margin:0}
+.family .tutor-brief summary{cursor:pointer;list-style:none;padding:10px 0;min-height:47px;color:var(--green);border-top:1px solid #e4ece0}
+.tutor-brief summary::-webkit-details-marker{display:none}
+.tutor-brief details[open]>summary svg{transform:rotate(180deg)}
+.tb-stats{flex-wrap:wrap;font-size:14px;line-height:1.5}
+.tb-stats span,.tb-action{background:#e9f5ea;padding:4px 9px;border-radius:9px;font-weight:600}
+.tb-stats .tb-attention{background:#fff2d8;color:#91430a}
+.family .tutor-brief h3{font-size:17px;margin:12px 0 7px}
+.tb-row,.tb-follow{border-top:1px solid #e4ece0}
+.tutor-brief .tb-row{padding:11px 0;line-height:1.6}
+.tutor-brief .tb-row small{display:block;font-weight:450}
+.tutor-brief .tb-row .tb-marks{display:flex;flex-wrap:wrap;gap:1px 13px}
+.tutor-brief .tb-marks span{white-space:nowrap}
+.tutor-brief .tb-row b,.tutor-brief .tb-row p{font-size:16px;line-height:1.55;margin:3px 0;color:var(--ink)}
+.tutor-brief .tb-row p{font-weight:450}
+.tb-follow .tb-row{border:0;flex:1;min-width:0}
+.tb-follow{gap:18px}
+.tb-action{flex-shrink:0}
+@media(max-width:535px){
+ .tutor-brief{margin:12px 0;padding:5px 12px}
+ .tb-links>div{gap:10px}
+ .tb-links>a:first-child,.tb-links>strong{font-size:16px}
+ .tb-links a{font-size:14px;gap:4px}
+ .tb-follow{flex-wrap:wrap;padding-bottom:10px;gap:0}
+ .tutor-brief .tb-follow .tb-row{flex-basis:100%;padding-bottom:8px}
+ .tb-stats span{padding:4px 7px}
+}
+@media(max-width:355px){.tb-links>div>a>svg{display:none}}

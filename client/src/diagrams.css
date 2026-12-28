@@ -1,0 +1,50 @@
+.math-svg,.dial,.blocks{display:block;width:100%;max-width:388px;margin:auto}
+.math-svg.split{max-width:285px}
+.math-svg.tally{height:70px}
+.blocks{height:176px;max-width:282px}
+.dial{max-width:215px;width:100%;height:auto}
+.two-dials,.shape-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto;color:#3d6557;font-size:17px;font-weight:600}
+.two-dials>div{min-width:0}
+.two-dials .dial{margin-bottom:6px;max-width:165px}
+.clockwork,.sorter{max-width:431px;margin:auto;font-size:16px;text-align:center}
+.clockwork output{display:block;margin:10px auto 13px;font-size:25px;font-weight:700;background:#233e3a;color:white;padding:4px 18px;width:fit-content;border-radius:12px;font-variant-numeric:tabular-nums}
+.clockwork .tool-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.clockwork button,.sorter .tool-row button{color:#18634d;padding:8px;border-radius:14px}
+.clockwork .tool-row button,.sorter .tool-row button{background:#e7f5ec;border:1px solid #a1cebb;color:#195641}
+.clockwork .tool-row button:nth-child(-n+3){background:#eff6fb;border-color:#a4c4d6;color:#305b85}
+.clockwork>button{margin-top:5px}
+.measure .math-svg{max-width:496px}
+.measure small,.vote-chart small{font-size:15px;display:block;padding-top:7px;color:#526b60}
+.ratio{width:fit-content;max-width:100%;margin:auto;padding:8px 16px;background:#f9f7ee;border-radius:14px}
+.ratio>div{display:flex;gap:15px;align-items:center;font-size:16px;font-weight:bold;padding:8px 0}
+.ratio>div+div{border-top:1px dashed #c7c3aa}
+.ratio .dot-row{gap:6px;margin:4px 0;flex-wrap:nowrap}
+.ratio .dot-row i{display:block;width:clamp(16px,4.7vw,24px);height:auto;aspect-ratio:1;border-radius:50%;border:0;box-shadow:none}
+.tokens{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:390px;margin:auto}
+.tokens button{position:relative;padding:6px;border-radius:12px;width:56px;height:56px;border:1px solid #cfddd6;background:#fff}
+.tokens button>svg:first-child{width:100%;height:100%}
+.tokens button[aria-pressed=true]{background:#ebf8dc;box-shadow:0 0 0 2px #287a53}
+.tokens button svg+svg{position:absolute;right:-5px;top:-5px;background:#146648;color:white;border-radius:50%;padding:2px}
+.sorter .tool-row{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:13px}
+.vote-chart{max-width:365px;margin:auto}
+.vote-chart>div{display:grid;grid-template-columns:42px repeat(9,1fr);align-items:center;gap:3px;margin-bottom:6px;font-size:17px}
+.vote-chart i{width:100%;aspect-ratio:1;border-radius:4px;border:1px solid #314c443d}
+.hundreds{display:grid;gap:3px;margin:auto;max-width:330px}
+.hundreds>div{display:grid;place-items:center;font-size:16px;border-radius:6px;min-height:42px;border:1.5px solid #559f8b;background:#cbede3;font-weight:bold;color:#224e40}
+.hundreds>div:empty{background:white;border-style:dashed}
+.shape-row svg{width:28%;max-width:126px}
+.shape-row svg:only-child{width:45%}
+.tile-grid{display:inline-grid;border-top:2px solid #34646b;border-left:2px solid #34646b;margin:auto;justify-content:center}
+.tile-grid span{display:block;width:38px;max-width:100%;aspect-ratio:1;border-right:2px solid #34646b;border-bottom:2px solid #34646b}
+@media(max-width:450px){
+ .dial{max-width:178px}
+ .tokens{gap:8px 6px}
+ .tokens button{width:48px;height:48px;padding:3px}
+ .clockwork .dial{max-width:165px}
+ .clockwork .tool-row button{font-size:16px}
+ .ratio{padding:6px 10px}
+ .ratio>div{gap:9px;padding:4px 0}
+}
+
+.option .solid-shape{display:block;width:min(92px,100%);max-height:82px}
+
